@@ -49,33 +49,37 @@
 
   </div>
   </section>
-
-  <section id="registration-screen" class="login-screen" style="display: none;">
+  
+  <section id="register-screen" class="login-screen" style="display: none;">
     <div class="login-card">
+
       <div class="login-logo">♫</div>
 
       <p class="login-tagline">YOUR MUSIC, YOUR MOOD</p>
+
       <h1>Create Account</h1>
       <p class="login-description">
-        Create your account to enjoy your music.
+        Join us and enjoy your music.
       </p>
 
-      <form id="registration-form">
-        <label for="register-full-name">Full name</label>
-        <input
-          type="text"
-          id="register-full-name"
-          placeholder="Enter your full name"
-          autocomplete="name"
-          required
-        >
+      <form id="register-form">
+        
+<label for="register-full-name">Full Name</label>
+<input
+  type="text"
+  id="register-full-name"
+  placeholder="Enter your full name"
+  autocomplete="name"
+  required
+>
+
 
         <label for="register-email">Email address</label>
         <input
           type="email"
           id="register-email"
           placeholder="you@example.com"
-          autocomplete="email"
+          autocomplete="username"
           required
         >
 
@@ -85,17 +89,15 @@
           id="register-password"
           placeholder="Create a password"
           autocomplete="new-password"
-          minlength="6"
           required
         >
 
-        <label for="register-confirm-password">Confirm password</label>
+        <label for="confirm-password">Confirm password</label>
         <input
           type="password"
-          id="register-confirm-password"
-          placeholder="Enter your password again"
+          id="confirm-password"
+          placeholder="Enter password again"
           autocomplete="new-password"
-          minlength="6"
           required
         >
 
@@ -103,23 +105,25 @@
           Create Account
         </button>
 
-        <button
-          type="button"
-          id="back-to-sign-in"
-          class="login-button"
-        >
+        <button type="button" id="back-to-login" class="login-button">
           Back to Sign In
         </button>
 
-        <p id="registration-message" class="login-message"></p>
+        <p id="register-message" class="login-message"></p>
+
       </form>
 
-      <p class="login-footer">Made for music lovers 💜</p>
+      <p class="login-footer">
+        Made for music lovers 💜
+      </p>
+
     </div>
   </section>
-  
+
   <div class="app">
-    <div class="profile-area">
+
+    
+<div class="profile-area">
   <button id="profile-button" class="profile-button" type="button">
     <span class="profile-icon">👤</span>
     <span>Profile</span>
@@ -127,85 +131,75 @@
   </button>
 
   <div id="profile-menu" class="profile-menu" hidden>
-    
-<div class="profile-picture-area">
-  <img
-    id="profile-picture"
-    src=""
-    alt="Profile picture"
-    hidden
-  >
-  <div id="profile-avatar" class="profile-avatar">👤</div>
+    <div class="profile-picture-area">
+      <img id="profile-picture" src="" alt="Profile picture" hidden>
+      <div id="profile-avatar" class="profile-avatar">👤</div>
 
-  <label for="profile-picture-input" class="picture-upload-button">
-    Change picture
-  </label>
-  <input
-    type="file"
-    id="profile-picture-input"
-    accept="image/*"
-    hidden
-  >
-</div>
+      <label for="profile-picture-input" class="picture-upload-button">
+        Change picture
+      </label>
+
+      <input
+        type="file"
+        id="profile-picture-input"
+        accept="image/*"
+        hidden
+      >
+    </div>
 
     <p id="profile-email">Not signed in</p>
     <button id="settings-button" type="button">Settings</button>
     <button id="logout-button" type="button">Sign Out</button>
-    
-<div id="settings-panel" class="settings-panel" hidden>
-  <div class="settings-heading">
-    <h2>Settings</h2>
-    <button id="close-settings" type="button">✕</button>
-  </div>    
-<hr>
+  </div>
 
-<h3>Sleep Timer</h3>
-<p>Stop music automatically after:</p>
+  <div id="settings-panel" class="settings-panel" hidden>
+    <div class="settings-heading">
+      <h2>Settings</h2>
+      <button id="close-settings" type="button">✕</button>
+    </div>
 
-<select id="sleep-timer-select">
-  <option value="0">Off</option>
-  <option value="5">5 minutes</option>
-  <option value="10">10 minutes</option>
-  <option value="15">15 minutes</option>
-  <option value="30">30 minutes</option>
-  <option value="45">45 minutes</option>
-  <option value="60">60 minutes</option>
-</select>
+    <hr>
 
-<p id="sleep-timer-status">Sleep timer is off.</p>
-<button id="cancel-sleep-timer" type="button">
-  Cancel Timer
-</button>
+    <h3>Sleep Timer</h3>
+    <p>Stop music automatically after:</p>
 
-<hr>
+    <select id="sleep-timer-select">
+      <option value="0">Off</option>
+      <option value="5">5 minutes</option>
+      <option value="10">10 minutes</option>
+      <option value="15">15 minutes</option>
+      <option value="30">30 minutes</option>
+      <option value="45">45 minutes</option>
+      <option value="60">60 minutes</option>
+    </select>
 
-<h3>Playback Settings</h3>
-<label for="playback-mode">When a song finishes</label>
-<select id="playback-mode">
-  <option value="continue">Continue playlist</option>
-  <option value="repeat-song">Repeat current song</option>
-  <option value="stop">Stop playback</option>
-</select>
+    <p id="sleep-timer-status">Sleep timer is off.</p>
+    <button id="cancel-sleep-timer" type="button">Cancel Timer</button>
 
-  <label for="theme-select">App Theme</label>
-  <select id="theme-select">
-    <option value="dark">Dark Purple</option>
-    <option value="light">Light</option>
-  </select>
+    <hr>
 
-  <label for="settings-volume">Music Volume</label>
-  <input
-    type="range"
-    id="settings-volume"
-    min="0"
-    max="100"
-    value="80"
-  />
-  <p>Volume: <span id="settings-volume-value">80%</span></p>
+    <h3>Playback Settings</h3>
+    <label for="playback-mode">When a song finishes</label>
+
+    <select id="playback-mode">
+      <option value="continue">Continue playlist</option>
+      <option value="repeat-song">Repeat current song</option>
+      <option value="stop">Stop playback</option>
+    </select>
+
+    <label for="theme-select">App Theme</label>
+    <select id="theme-select">
+      <option value="dark">Dark Purple</option>
+      <option value="light">Light</option>
+    </select>
+
+    <label for="settings-volume">Music Volume</label>
+    <input type="range" id="settings-volume" min="0" max="100" value="80">
+
+    <p>Volume: <span id="settings-volume-value">80%</span></p>
+  </div>
 </div>
 
-  </div>
-    </div>
     <header class="topbar">
       <div class="brand-icon">♫</div>
       <div>
@@ -213,8 +207,56 @@
         <p>Your music, your mood.</p>
       </div>
     </header>
+<section id="search-page" class="app-page" hidden>
+  <h2>Search Music</h2>
+  <p>Find your favourite songs and artists.</p>
 
-    <main>
+  <div class="playlist-tools">
+    <input
+      type="search"
+      id="search-songs"
+      placeholder="Search songs or artists..."
+      aria-label="Search songs or artists"
+    >
+  </div>
+  
+<div class="online-music-section">
+  <h2>Discover Online Music</h2>
+  <p>Search for music from Audius.</p>
+
+  <input
+    type="search"
+    id="online-music-search"
+    placeholder="Search songs or artists..."
+  >
+
+  <button type="button" id="online-search-button">
+    Search Online
+  </button>
+
+  <div id="online-music-results"></div>
+</div>
+  
+<div class="online-music-section">
+  <h2>Discover Jamendo Music</h2>
+  <p>Explore music from independent artists.</p>
+
+  <input
+    type="search"
+    id="jamendo-music-search"
+    placeholder="Search Jamendo songs or artists..."
+  >
+
+  <button type="button" id="jamendo-search-button">
+    Search Jamendo
+  </button>
+
+  <div id="jamendo-music-results"></div>
+</div>
+
+</section>
+    
+    <main id="home-page" class="app-page">
       <section class="music-card">
         <p class="eyebrow">NOW PLAYING</p>
 
@@ -240,51 +282,15 @@
           <button id="shuffle-button" aria-label="Shuffle"
             title="Shuffle">🔀</button>
           <button id="previous-button" aria-label="Previous song">|◀</button>
-          <button class="play" aria-label="Play song">▶</button>
+          <button id="play-button" class="play" aria-label="Play song">▶</button>
           <button id="next-button" aria-label="Next song">▶|</button>
           <button id="repeat-button" aria-label="Repeat"
             title="Repeat">🔁</button>
         </div>
 
-        
-<!-- Add Music from phone storage -->
-
-<div class="local-music-section">
-  <div class="local-music-info">
-    <div class="local-music-icon">♫</div>
-    <div class="local-music-text">
-      <h3>Add Your Music</h3>
-      <p>Bring your favourite songs into your library.</p>
-    </div>
-  </div>
-
-  <button type="button" id="add-local-music" class="add-music-button">
-    <span>＋</span> Add Songs
-  </button>
-
-  <input
-    type="file"
-    id="local-music-files"
-    accept="audio/*,.mp3,.m4a,.wav,.ogg"
-    multiple
-    hidden
-  >
-
-  <p id="local-music-message" aria-live="polite">
-    Choose audio files from your phone.
-  </p>
-</div>
-        
-        
         <p id="play-status" class="note">Choose a song to begin</p>
       </section>
         <div class="playlist-tools">
-  <input
-    type="search"
-    id="search-songs"
-    placeholder="Search songs or artists..."
-    aria-label="Search songs or artists"
-  >
 
   <label for="volume-control">
     Volume <span id="volume-value">80%</span>
@@ -303,27 +309,112 @@
     5 songs
   </p>
 </div>
-      
-<section class="library">
-  <h2>My Library</h2>
-  <p class="section-description">Your music collection</p>
-  <div id="song-list"></div>
-</section>
 
-<section class="favorites">
-  <h2>♥ Favorites</h2>
-  <div id="favorites-list">
-    <p class="section-description">
-      Your favorite songs will appear here.
-    </p>
+       </main>
+
+    <!-- Library Page -->
+    <section id="library-page" class="app-page" hidden>
+
+      <h2>My Library</h2>
+      <p>Your music collection, downloads and favourites.</p>
+
+      <section class="library">
+        <h2>My Library</h2>
+        <p class="section-description">Your five offline songs</p>
+        <div id="song-list"></div>
+      </section>
+
+      <div class="local-music-section">
+
+        <div class="local-music-info">
+          <div class="local-music-icon">♫</div>
+          <div class="local-music-text">
+            <h3>Add Your Music</h3>
+            <p>Bring your favourite songs into your library.</p>
+          </div>
+        </div>
+
+        <button type="button" id="add-local-music" class="add-music-button">
+          <span>＋</span> Add Songs
+        </button>
+
+        <input
+          type="file"
+          id="local-music-files"
+          accept="audio/*,.mp3,.m4a,.wav,.ogg"
+          multiple
+          hidden
+        >
+
+        <p id="local-music-message" aria-live="polite">
+          Choose audio files from your phone.
+        </p>
+
+      </div>
+
+      <section class="favorites">
+        <h2>♥ Favorites</h2>
+        <div id="favorites-list">
+          <p class="section-description">
+            Your favorite songs will appear here.
+          </p>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- Profile Page -->
+    <section id="profile-page" class="app-page" hidden>
+
+      <h2>My Profile</h2>
+      <p>Manage your account and music experience.</p>
+
+      <div class="profile-card">
+        <div class="profile-avatar-large">👤</div>
+        <h3 id="profile-name">Music Lover</h3>
+        <p id="profile-page-email">Your account email</p>
+      </div>
+
+      <div class="profile-options">
+        <button type="button" id="profile-settings-button">
+          ⚙️ Settings
+        </button>
+
+        <button type="button" id="profile-logout-button">
+          ↪ Log Out
+        </button>
+      </div>
+
+    </section>
+    
+    <!-- Main Bottom Navigation -->
+    <nav class="bottom-navigation" aria-label="Main navigation">
+
+      <button type="button" id="home-tab" class="nav-item active">
+        <span>⌂</span>
+        <small>Home</small>
+      </button>
+
+      <button type="button" id="search-tab" class="nav-item">
+        <span>⌕</span>
+        <small>Search</small>
+      </button>
+
+      <button type="button" id="library-tab" class="nav-item">
+        <span>♫</span>
+        <small>Library</small>
+      </button>
+
+      <button type="button" id="profile-tab" class="nav-item">
+        <span>👤</span>
+        <small>Profile</small>
+      </button>
+
+    </nav>
+
+    <audio id="audio" preload="metadata"></audio>
   </div>
-</section>
 
-</main>
-
-<audio id="audio" preload="metadata"></audio>
-  </div>
-  
 <script type="module">
   import {
     auth,
@@ -332,7 +423,8 @@
     signOut,
     onAuthStateChanged,
     GoogleAuthProvider,
-    signInWithPopup
+    signInWithPopup,
+    updateProfile
   } from "./firebase-config.js";
 
   window.firebaseAuth = {
@@ -342,15 +434,16 @@
     signOut,
     onAuthStateChanged,
     GoogleAuthProvider,
-    signInWithPopup
+    signInWithPopup,
+    updateProfile
   };
 
   document.getElementById("login-message").textContent =
     "Firebase connected successfully!";
 </script>
 
-  
 <script type="module" src="Script.js"></script>
 
 </body>
-</html>
+    </html>
+    
