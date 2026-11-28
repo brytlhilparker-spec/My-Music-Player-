@@ -1,5 +1,5 @@
 
-let songs = [
+const songs = [
   {
     file: "1 spirit & Theophilus Sunday chant song.mp3",
     title: "Spirit Chant",
@@ -45,6 +45,7 @@ const volumeValue = document.getElementById("volume-value");
 const playlistCount = document.getElementById("playlist-count");
 
 let currentSong = 0;
+let currentOnlineTrack = null;
 let isShuffle = false;
 let isRepeat = false;
 let isSeeking = false;
@@ -109,6 +110,16 @@ function updatePlayButton() {
 }
 
 function updateSongDisplay() {
+  if (currentOnlineTrack) {
+    songTitle.textContent =
+      currentOnlineTrack.title || "Unknown song";
+
+    artistName.textContent =
+      currentOnlineTrack.artist || "Unknown artist";
+
+    return;
+  }
+
   songTitle.textContent = songs[currentSong].title;
   artistName.textContent = songs[currentSong].artist;
   renderSongList();
@@ -252,6 +263,7 @@ function playSong(index) {
   if (index < 0 || index >= songs.length) return;
 
   currentSong = index;
+  currentOnlineTrack = null;
   writeStorage("mmpLastSong", String(currentSong));
 
   audio.src = songs[currentSong].file;
@@ -416,11 +428,17 @@ audio.addEventListener("ended", function () {
   }
 
   // Continue with shuffle or the next song
-  if (isShuffle) {
-    playRandomSong();
-  } else {
-    changeSong(1);
-  }
+if (currentOnlineTrack) {
+  playStatus.textContent = "Online song finished.";
+  updatePlayButton();
+  return;
+}
+
+if (isShuffle) {
+  playRandomSong();
+} else {
+  changeSong(1);
+}
 });
 
 
@@ -482,13 +500,152 @@ showPassword.addEventListener("change", function () {
     : "password";
 });
 
-/* Demo sign-in */
-/* Firebase email sign-in */
-const loginForm = document.getElementById("login-form");
+// Login screen elements
 const loginScreen = document.getElementById("login-screen");
+const loginForm = document.getElementById("login-form");
 const loginMessage = document.getElementById("login-message");
 const loginEmail = document.getElementById("login-email");
 
+/* Registration screen elements */
+const registerScreen = document.getElementById("register-screen");
+const registerForm = document.getElementById("register-form");
+const createAccountButton =
+  document.getElementById("create-account-button");
+const registerFullName =
+  document.getElementById("register-full-name");
+const registerEmail = document.getElementById("register-email");
+const registerPassword = document.getElementById("register-password");
+const confirmPassword = document.getElementById("confirm-password");
+const registerMessage = document.getElementById("register-message");
+
+const backToLoginButton = document.getElementById("back-to-login");
+
+/* Open registration screen */
+createAccountButton.addEventListener("click", function () {
+  loginScreen.style.display = "none";
+  registerScreen.style.display = "flex";
+  registerMessage.textContent = "";
+});
+
+/* Return to sign-in screen */
+backToLoginButton.addEventListener("click", function () {
+  registerScreen.style.display = "none";
+  loginScreen.style.display = "flex";
+  registerForm.reset();
+  registerMessage.textContent = "";
+});
+
+// Sign out and return to the sign-in screen
+const logoutButton = document.getElementById("logout-button");
+const profileLogoutButton =
+  document.getElementById("profile-logout-button");
+
+async function logoutUser() {
+  try {
+    await window.firebaseAuth.signOut(
+      window.firebaseAuth.auth
+    );
+
+    document.querySelector(".app").style.display = "none";
+
+    loginScreen.style.display = "flex";
+    registerScreen.style.display = "none";
+
+    loginForm.reset();
+    loginMessage.textContent = "";
+    profileMenu.hidden = true;
+
+  } catch (error) {
+    loginMessage.textContent =
+      "Sign-out failed: " + error.message;
+  }
+}
+
+logoutButton.addEventListener("click", logoutUser);
+profileLogoutButton.addEventListener("click", logoutUser);
+
+/* Profile menu */
+const profileButton = document.getElementById("profile-button");
+const profileMenu = document.getElementById("profile-menu");
+const profileEmail = document.getElementById("profile-email");
+const settingsButton = document.getElementById("settings-button");
+
+profileButton.addEventListener("click", function () {
+  profileMenu.hidden = !profileMenu.hidden;
+  });
+  
+
+/* Firebase account creation */
+
+registerForm.addEventListener("submit", async function (event) {
+  event.preventDefault();
+
+  const email = registerEmail.value.trim();
+  const fullName = registerFullName.value.trim();
+  const password = registerPassword.value;
+  const confirmation = confirmPassword.value;
+
+  if (password !== confirmation) {
+    registerMessage.textContent = "Passwords do not match.";
+    return;
+  }
+
+  if (password.length < 6) {
+    registerMessage.textContent =
+      "Password must contain at least 6 characters.";
+    return;
+  }
+
+  if (!window.firebaseAuth) {
+    registerMessage.textContent =
+      "Firebase is not ready. Refresh and try again.";
+    return;
+  }
+
+  registerMessage.textContent = "Creating your account...";
+
+  try {
+    const result =
+      await window.firebaseAuth.createUserWithEmailAndPassword(
+        window.firebaseAuth.auth,
+        email,
+        password
+      );
+
+    profileEmail.textContent = result.user.email || email;
+    
+    document.getElementById("profile-name").textContent =
+  result.user.displayName || fullName;
+
+    registerMessage.textContent = "Account created successfully!";
+
+    registerScreen.style.display = "none";
+    loginScreen.style.display = "none";
+
+    document.querySelector(".app").style.display = "block";
+    
+    registerForm.reset();
+
+  } catch (error) {
+    if (error.code === "auth/email-already-in-use") {
+      registerMessage.textContent =
+        "This email already has an account. Please sign in.";
+    } else if (error.code === "auth/invalid-email") {
+      registerMessage.textContent = "Enter a valid email address.";
+    } else if (error.code === "auth/weak-password") {
+      registerMessage.textContent =
+        "Choose a stronger password.";
+    } else if (error.code === "auth/network-request-failed") {
+      registerMessage.textContent =
+        "Check your internet connection.";
+    } else {
+      registerMessage.textContent =
+        "Account creation failed: " + error.message;
+    }
+  }
+});
+
+/* Firebase email and password sign-in */
 loginForm.addEventListener("submit", async function (event) {
   event.preventDefault();
 
@@ -509,18 +666,22 @@ loginForm.addEventListener("submit", async function (event) {
         window.firebaseAuth.auth,
         email,
         password
-      );
-
+      )
+    
+    
     profileEmail.textContent = result.user.email || email;
     loginMessage.textContent = "Sign-in successful!";
     loginScreen.style.display = "none";
+
   } catch (error) {
     if (
       error.code === "auth/invalid-credential" ||
       error.code === "auth/wrong-password" ||
       error.code === "auth/user-not-found"
     ) {
-      loginMessage.textContent = "Email or password is incorrect.";
+      loginMessage.textContent = "Incorrect email or password.";
+    } else if (error.code === "auth/invalid-email") {
+      loginMessage.textContent = "Enter a valid email address.";
     } else if (error.code === "auth/network-request-failed") {
       loginMessage.textContent = "Check your internet connection.";
     } else {
@@ -530,122 +691,51 @@ loginForm.addEventListener("submit", async function (event) {
   }
 });
 
+/* Google Sign-In */
+const googleSignInButton =
+  document.getElementById("google-signin-button");
 
-/* Navigate between Sign In and Registration */
-const createAccountButton =
-  document.getElementById("create-account-button");
-const registrationScreen =
-  document.getElementById("registration-screen");
-const backToSignIn =
-  document.getElementById("back-to-sign-in");
-
-createAccountButton.addEventListener("click", function () {
-  loginMessage.textContent = "";
-  registrationScreen.style.display = "flex";
-  loginScreen.style.display = "none";
-});
-
-backToSignIn.addEventListener("click", function () {
-  registrationScreen.style.display = "none";
-  loginScreen.style.display = "flex";
-});
-
-
-/* Firebase registration */
-const registrationForm =
-  document.getElementById("registration-form");
-const registrationMessage =
-  document.getElementById("registration-message");
-
-registrationForm.addEventListener("submit", async function (event) {
-  event.preventDefault();
-
-  const fullName =
-    document.getElementById("register-full-name").value.trim();
-  const email =
-    document.getElementById("register-email").value.trim();
-  const password =
-    document.getElementById("register-password").value;
-  const confirmPassword =
-    document.getElementById("register-confirm-password").value;
-
-  if (password !== confirmPassword) {
-    registrationMessage.textContent = "Passwords do not match.";
-    return;
-  }
-
+googleSignInButton.addEventListener("click", async function () {
   if (!window.firebaseAuth) {
-    registrationMessage.textContent =
+    loginMessage.textContent =
       "Firebase is not ready. Refresh and try again.";
     return;
   }
 
-  registrationMessage.textContent = "Creating your account...";
+  loginMessage.textContent = "Connecting to Google...";
 
   try {
+    const provider =
+      new window.firebaseAuth.GoogleAuthProvider();
+
     const result =
-      await window.firebaseAuth.createUserWithEmailAndPassword(
+      await window.firebaseAuth.signInWithPopup(
         window.firebaseAuth.auth,
-        email,
-        password
+        provider
       );
 
-    const { updateProfile } = await import(
-      "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js"
-    );
+    profileEmail.textContent =
+      result.user.email || "Music Lover";
+    
+     document.getElementById("profile-name").textContent =
+  result.user.displayName || "Music Lover";
 
-    await updateProfile(result.user, { displayName: fullName });
+document.getElementById("profile-page-email").textContent =
+  result.user.email || "";
 
-    registrationMessage.textContent =
-      "Account created successfully! Welcome, " + fullName + ".";
+    loginMessage.textContent = "Google sign-in successful!";
 
-    registrationForm.reset();
-    registrationScreen.style.display = "none";
-    loginScreen.style.display = "none";
-
-    if (typeof profileEmail !== "undefined") {
-      profileEmail.textContent = result.user.email || email;
-    }
   } catch (error) {
-    if (error.code === "auth/email-already-in-use") {
-      registrationMessage.textContent =
-        "This email already has an account. Please sign in.";
-    } else if (error.code === "auth/weak-password") {
-      registrationMessage.textContent =
-        "Choose a stronger password with at least 6 characters.";
-    } else if (error.code === "auth/invalid-email") {
-      registrationMessage.textContent =
-        "Please enter a valid email address.";
-    } else if (error.code === "auth/network-request-failed") {
-      registrationMessage.textContent =
-        "Check your internet connection and try again.";
+    if (error.code === "auth/popup-closed-by-user") {
+      loginMessage.textContent =
+        "Google sign-in was cancelled.";
     } else {
-      registrationMessage.textContent =
-        "Registration error: " + error.message;
+      loginMessage.textContent =
+        "Google sign-in failed: " + error.message;
     }
   }
 });
-  
-// Always show the sign-in screen when the app opens
-loginScreen.style.display = "flex";
-// Sign out and return to the sign-in screen
-const logoutButton = document.getElementById("logout-button");
 
-logoutButton.addEventListener("click", function () {
-  loginForm.reset();
-  loginMessage.textContent = "";
-  loginScreen.style.display = "flex";
-});
-
-/* Profile menu */
-const profileButton = document.getElementById("profile-button");
-const profileMenu = document.getElementById("profile-menu");
-const profileEmail = document.getElementById("profile-email");
-const settingsButton = document.getElementById("settings-button");
-
-profileButton.addEventListener("click", function () {
-  profileMenu.hidden = !profileMenu.hidden;
-});
 
 /* Close the menu when Settings is tapped */
 const settingsPanel = document.getElementById("settings-panel");
@@ -810,6 +900,7 @@ cancelSleepTimer.addEventListener("click", function () {
   cancelSleepTimerNow();
 });
 const playbackMode = document.getElementById("playback-mode");
+  
 
 // Add music files selected from phone storage
 const addLocalMusicButton =
@@ -853,3 +944,325 @@ localMusicFiles.addEventListener("change", function () {
   playSong(firstNewIndex);
   localMusicFiles.value = "";
 });
+
+// Bottom Navigation
+const homeTab = document.getElementById("home-tab");
+const searchTab = document.getElementById("search-tab");
+const libraryTab = document.getElementById("library-tab");
+const profileTab = document.getElementById("profile-tab");
+
+const homePage = document.getElementById("home-page");
+const searchPage = document.getElementById("search-page");
+const libraryPage = document.getElementById("library-page");
+const profilePage = document.getElementById("profile-page");
+
+function showPage(page, activeTab) {
+  homePage.hidden = true;
+  searchPage.hidden = true;
+  libraryPage.hidden = true;
+  profilePage.hidden = true;
+
+  page.hidden = false;
+
+  document.querySelectorAll(".nav-item").forEach(function (tab) {
+    tab.classList.remove("active");
+  });
+
+  activeTab.classList.add("active");
+}
+
+homeTab.addEventListener("click", function () {
+  showPage(homePage, homeTab);
+});
+
+searchTab.addEventListener("click", function () {
+  showPage(searchPage, searchTab);
+});
+
+libraryTab.addEventListener("click", function () {
+  showPage(libraryPage, libraryTab);
+});
+
+profileTab.addEventListener("click", function () {
+  showPage(profilePage, profileTab);
+});
+
+// Automatically check the user's login status
+window.firebaseAuth.onAuthStateChanged(
+  window.firebaseAuth.auth,
+  function (user) {
+
+    if (user) {
+      console.log("USER IS SIGNED IN:", user.email);
+      
+      // User is signed in
+      document.querySelector(".app").style.display = "block";
+
+      loginScreen.style.display = "none";
+      registerScreen.style.display = "none";
+
+      profileEmail.textContent = user.email || "Music Lover";
+      
+      document.getElementById("profile-name").textContent =
+  user.displayName || "Music Lover";
+
+document.getElementById("profile-page-email").textContent =
+  user.email || "";
+
+      // Open Home page
+      showPage(homePage, homeTab);
+
+    } else {
+      // User is signed out
+      document.querySelector(".app").style.display = "none";
+
+      loginScreen.style.display = "flex";
+      registerScreen.style.display = "none";
+    }
+
+  }
+);
+
+
+// Audius Online Music Search
+
+const onlineMusicSearch =
+  document.getElementById("online-music-search");
+
+const onlineSearchButton =
+  document.getElementById("online-search-button");
+
+const onlineMusicResults =
+  document.getElementById("online-music-results");
+
+onlineSearchButton.addEventListener("click", async function () {
+  const query = onlineMusicSearch.value.trim();
+
+  if (!query) {
+    onlineMusicResults.textContent =
+      "Please enter a song or artist name.";
+    return;
+  }
+
+  onlineMusicResults.textContent = "Searching online music...";
+
+  try {
+    const response = await fetch(
+      "https://api.audius.co/v1/tracks/search?query=" +
+      encodeURIComponent(query) +
+      "&limit=10"
+    );
+
+    if (!response.ok) {
+      throw new Error("Could not connect to Audius.");
+    }
+
+    const result = await response.json();
+
+    onlineMusicResults.innerHTML = "";
+
+    if (!result.data || result.data.length === 0) {
+      onlineMusicResults.textContent =
+        "No songs found. Try another search.";
+      return;
+    }
+
+    result.data.forEach(function (track) {
+      const songItem = document.createElement("div");
+      songItem.className = "online-song-item";
+      const sourceLabel = document.createElement("span");
+sourceLabel.className = "online-source-label";
+sourceLabel.textContent = "JAMENDO";
+      const sourceLabel = document.createElement("span");
+sourceLabel.className = "online-source-label";
+sourceLabel.textContent = "AUDIUS";
+       songItem.appendChild(sourceLabel);
+      const title = document.createElement("h3");
+      title.textContent = track.title || "Unknown song";
+
+      const artist = document.createElement("p");
+      artist.textContent =
+        track.user?.name || "Unknown artist";
+      
+const artwork = document.createElement("img");
+
+artwork.className = "online-song-art";
+artwork.src =
+  track.artwork?.["480x480"] ||
+  track.artwork?.["150x150"] ||
+  "";
+
+artwork.alt = track.title || "Song artwork";
+
+artwork.onerror = function () {
+  artwork.style.display = "none";
+};
+
+
+      
+const playButton = document.createElement("button");
+playButton.textContent = "▶ Play";
+
+playButton.addEventListener("click", function () {
+  currentOnlineTrack = {
+    title: track.title,
+    artist: track.user?.name || "Unknown artist"
+  };
+
+  audio.src =
+    "https://api.audius.co/v1/tracks/" +
+    track.id +
+    "/stream?app_name=MyMusicPlayer";
+
+  audio.load();
+
+  updateSongDisplay();
+
+  progressBar.value = 0;
+  currentTimeText.textContent = "0:00";
+  durationText.textContent = "0:00";
+  playStatus.textContent = "Loading online song...";
+
+  audio.play().catch(function () {
+    playStatus.textContent =
+      "Unable to play this online song. Try another one.";
+  });
+});
+
+songItem.appendChild(sourceLabel);
+songItem.appendChild(artwork);
+songItem.appendChild(title);
+songItem.appendChild(artist);
+songItem.appendChild(playButton);
+
+onlineMusicResults.appendChild(songItem);
+
+    });
+
+  } catch (error) {
+    onlineMusicResults.textContent =
+      "Online search failed. Check your internet connection.";
+  }
+});
+
+
+// Jamendo API connection
+const JAMENDO_CLIENT_ID = "c78ea194";
+
+// Jamendo Music Search
+
+const jamendoSearchInput =
+  document.getElementById("jamendo-music-search");
+
+const jamendoSearchButton =
+  document.getElementById("jamendo-search-button");
+
+const jamendoResults =
+  document.getElementById("jamendo-music-results");
+
+jamendoSearchButton.addEventListener("click", async function () {
+  const query = jamendoSearchInput.value.trim();
+
+  if (!query) {
+    jamendoResults.textContent =
+      "Please enter a song or artist name.";
+    return;
+  }
+
+  jamendoResults.textContent = "Searching Jamendo...";
+
+  try {
+    const params = new URLSearchParams({
+      client_id: JAMENDO_CLIENT_ID,
+      format: "json",
+      limit: "10",
+      search: query,
+      type: "single albumtrack",
+      audioformat: "mp32",
+      imagesize: "200"
+    });
+
+    const response = await fetch(
+      "https://api.jamendo.com/v3.0/tracks/?" +
+      params.toString()
+    );
+
+    if (!response.ok) {
+      throw new Error("Jamendo connection failed.");
+    }
+
+    const result = await response.json();
+
+    jamendoResults.innerHTML = "";
+
+    if (!result.results || result.results.length === 0) {
+      jamendoResults.textContent =
+        "No songs found. Try another search.";
+      return;
+    }
+
+    result.results.forEach(function (track) {
+      const songItem = document.createElement("div");
+      songItem.className = "online-song-item";
+
+      const artwork = document.createElement("img");
+      artwork.className = "online-song-art";
+      artwork.src = track.image || "";
+      artwork.alt = track.name || "Song artwork";
+
+      artwork.onerror = function () {
+        artwork.style.display = "none";
+      };
+
+      const title = document.createElement("h3");
+      title.textContent = track.name || "Unknown song";
+
+      const artist = document.createElement("p");
+      artist.textContent =
+        track.artist_name || "Unknown artist";
+
+      const playButton = document.createElement("button");
+      playButton.textContent = "▶ Play";
+
+      playButton.addEventListener("click", function () {
+        if (!track.audio) {
+          playStatus.textContent =
+            "This track has no available stream.";
+          return;
+        }
+
+        currentOnlineTrack = {
+          title: track.name,
+          artist: track.artist_name || "Unknown artist"
+        };
+
+        audio.src = track.audio;
+        audio.load();
+
+        updateSongDisplay();
+
+        progressBar.value = 0;
+        currentTimeText.textContent = "0:00";
+        durationText.textContent = "0:00";
+        playStatus.textContent = "Loading Jamendo song...";
+
+        audio.play().catch(function () {
+          playStatus.textContent =
+            "Unable to play this Jamendo song.";
+        });
+      });
+
+      songItem.appendChild(artwork);
+      songItem.appendChild(title);
+      songItem.appendChild(artist);
+      songItem.appendChild(playButton);
+
+      jamendoResults.appendChild(songItem);
+    });
+
+  } catch (error) {
+    jamendoResults.textContent =
+      "Jamendo search failed. Check your internet connection and Client ID.";
+  }
+});
+
