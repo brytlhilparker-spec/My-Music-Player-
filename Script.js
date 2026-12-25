@@ -1265,4 +1265,4 @@ jamendoSearchButton.addEventListener("click", async function () {
       "Jamendo search failed. Check your internet connection and Client ID.";
   }
 });
-
+ 
