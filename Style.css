@@ -792,189 +792,640 @@ body.light-theme #theme-select {
 }
 
 
-/* Compact registration form for mobile screens */
-#registration-screen {
-  padding: 14px;
+/* ===== Modern My Music Player Library ===== */
+
+.library,
+.favorites {
+  margin-top: 24px;
 }
 
-#registration-screen .login-card {
-  width: 100%;
-  max-width: 360px;
-  padding: 22px 18px;
-}
-
-#registration-screen .login-logo {
-  width: 58px;
-  height: 58px;
-  margin-bottom: 12px;
-  font-size: 34px;
-}
-
-#registration-screen .login-card h1 {
-  font-size: 25px;
+.library h2,
+.favorites h2 {
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 700;
   margin-bottom: 8px;
 }
 
-#registration-screen .login-description {
+.library .section-description,
+.favorites .section-description {
+  color: #aaaab5;
+  font-size: 13px;
   margin-bottom: 16px;
 }
 
-#registration-form {
+/* Individual song rows */
+#song-list .song-row,
+#favorites-list .song-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  margin-bottom: 8px;
+  background: #1c1c27;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  transition: background 0.2s ease;
+}
+
+/* Song title and artist button */
+#song-list .song-select,
+#favorites-list .song-select {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 5px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Song title */
+#song-list .song-select strong,
+#favorites-list .song-select strong {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Artist name */
+#song-list .song-select span,
+#favorites-list .song-select span {
+  color: #aaaab5;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Highlight the selected song */
+#song-list .song-select.selected {
+  border-left: 3px solid #e5bd62;
+  padding-left: 10px;
+}
+
+#song-list .song-select.selected strong {
+  color: #e5bd62;
+}
+
+/* Favorite heart button */
+#song-list .favorite-button,
+#favorites-list .favorite-button {
+  flex-shrink: 0;
+  width: 40px;
+  min-height: 40px;
+  border: none;
+  border-radius: 12px;
+  background: #292936;
+  color: #c5c5d0;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+#song-list .favorite-button.is-favorite,
+#favorites-list .favorite-button.is-favorite {
+  color: #ff6b91;
+  background: rgba(255, 107, 145, 0.12);
+}
+
+/* Touch feedback */
+#song-list .song-row:active,
+#favorites-list .song-row:active {
+  background: #292936;
+}
+
+
+/* ===== Modern Registration Screen ===== */
+
+#register-screen {
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+#register-screen .login-card {
   width: 100%;
+  max-width: 390px;
+  padding: 32px 25px;
+  margin: auto;
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  border-radius: 26px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(38, 27, 61, 0.98),
+      rgba(19, 17, 32, 0.98)
+    );
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 30px rgba(147, 51, 234, 0.12);
+}
+
+#register-screen .login-logo {
+  width: 76px;
+  height: 76px;
+  border-radius: 23px;
+  background: linear-gradient(135deg, #c084fc, #7c3aed, #9333ea);
+  box-shadow: 0 0 35px rgba(168, 85, 247, 0.4);
+}
+
+#register-screen .login-card h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+#register-screen .login-description {
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+#register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
   text-align: left;
 }
 
-#registration-form > label {
-  display: block;
-  width: 100%;
-  margin-top: 4px;
-  color: #e6e0f5;
+#register-form > label {
+  color: #e9ddff;
   font-size: 13px;
   font-weight: 600;
-}
-
-#registration-form > input {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  min-height: 42px;
-  padding: 0 11px;
-  box-sizing: border-box;
-  border: 1px solid #403650;
-  border-radius: 10px;
-  background: #12111c;
-  color: #ffffff;
-  font-size: 14px;
-}
-
-#registration-form > input:focus {
-  outline: none;
-  border-color: #a78bfa;
-}
-
-#registration-form > .login-button {
-  width: 100%;
-  min-width: 0;
-  min-height: 44px;
   margin-top: 5px;
-  padding: 8px;
-  font-size: 14px;
 }
 
-#registration-screen .login-footer {
-  margin-top: 14px;
+#register-form > input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 15px;
+  border: 1px solid #49375f;
+  border-radius: 14px;
+  outline: none;
+  background: #100e1b;
+  color: #ffffff;
+  font-size: 15px;
+  transition: border-color 0.2s ease;
 }
 
-@media (max-width: 360px) {
-  #registration-screen .login-card {
-    padding: 18px 14px;
+#register-form > input:focus {
+  border-color: #b47aff;
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15);
+}
+
+#register-form .login-button {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 12px;
+  border-radius: 14px;
+  background: linear-gradient(100deg, #9333ea, #7c3aed, #a855f7);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#register-form #back-to-login {
+  margin-top: 2px;
+  border: 1px solid #76529e;
+  background: #29203f;
+  box-shadow: none;
+  color: #d8b4fe;
+}
+
+#register-form .login-button:active {
+  transform: scale(0.98);
+}
+
+#register-screen .login-footer {
+  margin-top: 25px;
+}
+
+#register-screen .login-message {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+@media (max-width: 380px) {
+  #register-screen {
+    padding: 14px;
   }
 
-  #registration-screen .login-card h1 {
-    font-size: 23px;
+  #register-screen .login-card {
+    padding: 26px 19px;
+  }
+
+  #register-screen .login-card h1 {
+    font-size: 25px;
   }
 }
 
 
-/* Final fix for registration field alignment */
-#registration-screen #registration-form {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: stretch !important;
-  text-align: left !important;
-  gap: 8px !important;
-}
-
-#registration-screen #registration-form label {
-  position: static !important;
-  display: block !important;
-  width: 100% !important;
-  margin: 4px 0 0 !important;
-  float: none !important;
-  box-sizing: border-box !important;
-}
-
-#registration-screen #registration-form input {
-  position: static !important;
-  display: block !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  margin: 0 !important;
-  float: none !important;
-  box-sizing: border-box !important;
-}
-
-#registration-screen #registration-form button {
-  width: 100% !important;
-  margin: 5px 0 0 !important;
-  box-sizing: border-box !important;
-}
-
-/* Modern Add Music Card */
-.local-music-section {
-  background: linear-gradient(135deg, #20202b, #15151e);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
-  padding: 18px;
-  margin: 18px 0;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-}
+/* ===== Modern Add Music Design ===== */
 
 .local-music-info {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 18px;
+  gap: 16px;
+  padding: 22px 18px;
+  margin-top: 18px;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    #29203f,
+    #191527,
+    #171321
+  );
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
 }
 
 .local-music-icon {
-  width: 50px;
-  height: 50px;
-  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #d6a84f, #f5d58a);
-  color: #171717;
-  font-size: 30px;
-  font-weight: bold;
+  flex-shrink: 0;
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #c084fc, #7c3aed);
+  color: white;
+  font-size: 32px;
+  box-shadow: 0 5px 20px rgba(147, 51, 234, 0.3);
 }
 
 .local-music-text h3 {
-  margin: 0 0 5px;
+  margin: 0 0 7px;
   color: #ffffff;
   font-size: 17px;
+  font-weight: 700;
 }
 
 .local-music-text p {
   margin: 0;
-  color: #aaaab5;
-  font-size: 12px;
+  color: #b9aecb;
+  font-size: 13px;
   line-height: 1.5;
 }
 
 .add-music-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   width: 100%;
-  padding: 14px;
-  border: none;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #d6a84f, #f5d58a);
-  color: #171717;
+  min-height: 54px;
+  margin-top: 15px;
+  padding: 12px 18px;
+  border: 1px solid rgba(216, 180, 254, 0.3);
+  border-radius: 15px;
+  background: linear-gradient(100deg, #9333ea, #7c3aed, #a855f7);
+  color: #ffffff;
   font-size: 15px;
-  font-weight: bold;
+  font-weight: 700;
+  box-shadow: 0 7px 20px rgba(124, 58, 237, 0.25);
   cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.add-music-button span {
+  font-size: 24px;
+  line-height: 1;
 }
 
 .add-music-button:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 #local-music-message {
-  color: #aaaab5;
+  margin: 13px 4px 20px;
+  padding: 12px 14px;
+  border: 1px solid rgba(167, 139, 250, 0.15);
+  border-radius: 12px;
+  background: rgba(167, 139, 250, 0.07);
+  color: #b9aecb;
   font-size: 12px;
+  line-height: 1.6;
   text-align: center;
-  margin: 12px 0 0;
+  overflow-wrap: anywhere;
+}
+
+
+/* Compact Add Music Design */
+
+.local-music-info {
+  padding: 13px 14px;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.local-music-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  font-size: 26px;
+}
+
+.local-music-text h3 {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.local-music-text p {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.add-music-button {
+  min-height: 44px;
+  margin-top: 9px;
+  padding: 9px 14px;
+  font-size: 14px;
+}
+
+.add-music-button span {
+  font-size: 20px;
+}
+
+#local-music-message {
+  margin: 8px 4px 12px;
+  padding: 8px 10px;
+  font-size: 11px;
+}
+
+
+/* Reduce Add Music Section Width */
+
+.local-music-info,
+.add-music-button,
+#local-music-message {
+  width: 90%;
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Bottom Navigation */
+.bottom-navigation {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 5px;
+  background: #171725;
+  border-top: 1px solid #303047;
+  z-index: 1000;
+}
+
+.nav-item {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #a5a3b8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  cursor: pointer;
+}
+
+.nav-item span {
+  font-size: 23px;
+}
+
+.nav-item small {
+  font-size: 11px;
+}
+
+.nav-item.active {
+  color: #a78bfa;
+}
+
+/* Space for Bottom Navigation */
+.app {
+  padding-bottom: 75px;
+}
+
+/* Main App Pages */
+.app-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 15px;
+}
+
+.app-page[hidden] {
+  display: none !important;
+}
+/* Profile Page */
+.profile-card {
+  background: #171725;
+  border: 1px solid #303047;
+  border-radius: 16px;
+  padding: 25px 15px;
+  margin: 25px auto;
+  text-align: center;
+  max-width: 420px;
+}
+
+.profile-avatar-large {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: #292344;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+}
+
+.profile-card h3 {
+  color: #f7f5ff;
+  margin: 10px 0;
+}
+
+.profile-card p {
+  color: #a5a3b8;
+  font-size: 13px;
+}
+
+.profile-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 420px;
+  margin: auto;
+}
+
+.profile-options button {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #303047;
+  border-radius: 12px;
+  background: #171725;
+  color: #f7f5ff;
+  font-size: 15px;
+  text-align: left;
+}
+/* Hide the main app before sign-in */
+.app {
+  display: none;
+}
+
+
+/* Online Music Search Input */
+#online-music-search {
+  width: 100%;
+  padding: 14px 16px;
+  margin-top: 10px;
+  border: 1px solid #383852;
+  border-radius: 12px;
+  background: #171725;
+  color: #f7f5ff;
+  font-size: 14px;
+  outline: none;
+}
+
+#online-music-search:focus {
+  border-color: #a78bfa;
+}
+
+/* Compact Online Search Button */
+#online-search-button {
+  display: block;
+  width: auto;
+  min-width: 125px;
+  padding: 11px 20px;
+  margin: 12px 0 0 auto;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+}
+
+#online-search-button:active {
+  transform: scale(0.97);
+  opacity: 0.85;
+}
+
+/* Online Music Result Cards */
+.online-song-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  margin-top: 12px;
+  border: 1px solid #303047;
+  border-radius: 15px;
+  background: #171725;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.online-song-item h3 {
+  margin: 0;
+  color: #f7f5ff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.online-song-item p {
+  margin: 0;
+  color: #a5a3b8;
+  font-size: 13px;
+}
+
+.online-song-item button {
+  align-self: flex-end;
+  min-width: 90px;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 20px;
+  background: #a78bfa;
+  color: #10101b;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.online-song-item button:active {
+  transform: scale(0.96);
+}
+
+/* Audius Song Artwork */
+.online-song-art {
+  width: 100%;
+  max-width: 180px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #222237;
+  margin-bottom: 5px;
+}
+
+
+/* Jamendo Music Search Input */
+#jamendo-music-search {
+  width: 100%;
+  padding: 14px 16px;
+  margin-top: 10px;
+  border: 1px solid #383852;
+  border-radius: 12px;
+  background: #171725;
+  color: #f7f5ff;
+  font-size: 14px;
+  outline: none;
+}
+
+#jamendo-music-search:focus {
+  border-color: #a78bfa;
+}
+
+/* Compact Jamendo Search Button */
+#jamendo-search-button {
+  display: block;
+  width: auto;
+  min-width: 125px;
+  padding: 11px 20px;
+  margin: 12px 0 0 auto;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+}
+
+#jamendo-search-button:active {
+  transform: scale(0.97);
+  opacity: 0.85;
+}
+
+
+/* Online Music Source Labels */
+.online-source-label {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: rgba(167, 139, 250, 0.15);
+  color: #a78bfa;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
