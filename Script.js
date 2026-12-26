@@ -1026,15 +1026,6 @@ document.getElementById("profile-page-email").textContent =
 
 // Audius Online Music Search
 
-const onlineMusicSearch =
-  document.getElementById("online-music-search");
-
-const onlineSearchButton =
-  document.getElementById("online-search-button");
-
-const onlineMusicResults =
-  document.getElementById("online-music-results");
-
 onlineSearchButton.addEventListener("click", async function () {
   const query = onlineMusicSearch.value.trim();
 
@@ -1070,13 +1061,13 @@ onlineSearchButton.addEventListener("click", async function () {
     result.data.forEach(function (track) {
       const songItem = document.createElement("div");
       songItem.className = "online-song-item";
-      const sourceLabel = document.createElement("span");
-sourceLabel.className = "online-source-label";
-sourceLabel.textContent = "JAMENDO";
+
       const sourceLabel = document.createElement("span");
 sourceLabel.className = "online-source-label";
 sourceLabel.textContent = "AUDIUS";
+      
        songItem.appendChild(sourceLabel);
+      
       const title = document.createElement("h3");
       title.textContent = track.title || "Unknown song";
 
@@ -1265,4 +1256,4 @@ jamendoSearchButton.addEventListener("click", async function () {
       "Jamendo search failed. Check your internet connection and Client ID.";
   }
 });
- 
+
