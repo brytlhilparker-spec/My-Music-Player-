@@ -691,6 +691,47 @@ loginForm.addEventListener("submit", async function (event) {
   }
 });
 
+/* Forgot Password */
+const forgotPasswordButton =
+  document.getElementById("forgot-password-button");
+
+forgotPasswordButton.addEventListener("click", async function () {
+  const email = loginEmail.value.trim();
+
+  if (!email) {
+    loginMessage.textContent =
+      "Please enter your email address first.";
+    loginEmail.focus();
+    return;
+  }
+
+  loginMessage.textContent = "Sending password reset email...";
+
+  try {
+    await window.firebaseAuth.sendPasswordResetEmail(
+      window.firebaseAuth.auth,
+      email
+    );
+
+    loginMessage.textContent =
+      "Password reset email sent. Please check your inbox.";
+
+  } catch (error) {
+    if (error.code === "auth/invalid-email") {
+      loginMessage.textContent = "Enter a valid email address.";
+    } else if (error.code === "auth/user-not-found") {
+      loginMessage.textContent =
+        "No account was found with that email address.";
+    } else if (error.code === "auth/too-many-requests") {
+      loginMessage.textContent =
+        "Too many attempts. Please try again later.";
+    } else {
+      loginMessage.textContent =
+        "Unable to send reset email: " + error.message;
+    }
+  }
+});
+
 /* Google Sign-In */
 const googleSignInButton =
   document.getElementById("google-signin-button");
