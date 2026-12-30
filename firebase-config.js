@@ -5,7 +5,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.1.0/firebas
 import {
   getAuth,
   createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
+    signInWithEmailAndPassword,
+  sendPasswordResetEmail,
   signOut,
   onAuthStateChanged,
     GoogleAuthProvider,
@@ -30,11 +31,11 @@ const auth = getAuth(app);
 export {
   auth,
   createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
+    signInWithEmailAndPassword,
+  sendPasswordResetEmail,
   signOut,
   onAuthStateChanged,
     GoogleAuthProvider,
   signInWithPopup,
   updateProfile
 };
-
