@@ -40,6 +40,14 @@
 
   <button type="button" id="google-signin-button" class="login-button">Continue with Google</button>
 
+  <button
+  type="button"
+  id="forgot-password-button"
+  class="forgot-password-link"
+>
+  Forgot Password?
+  </button>
+  
   <p id="login-message" class="login-message"></p>
 </form>
 
@@ -432,6 +440,7 @@
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
     signOut,
+    sendPasswordResetEmail,  
     onAuthStateChanged,
     GoogleAuthProvider,
     signInWithPopup,
@@ -445,5 +454,4 @@
 <script type="module" src="Script.js"></script>
 
 </body>
-    </html>
-    
+</html>
